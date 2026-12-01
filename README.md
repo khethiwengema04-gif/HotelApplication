@@ -74,3 +74,21 @@ The project uses different technologies and packages to handle the frontend, bac
 | Node.js | Used to run the backend JavaScript/TypeScript application outside the browser. |
 | Express.js | Used to create the backend server and define API routes for the application. |
 | TypeScript | Used
+
+### Hostel link
+https://nestova-krcv.onrender.com/
+
+### Github repository
+github.com/khethiwengema04-gif/HotelApplication
+
+### Running an application
+cd backend
+npm run dev
+
+cd frontend
+npm run dev
+
+### API's used
+Paystack: used for payments
+GOOGLE Client
+
