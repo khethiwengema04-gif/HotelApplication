@@ -51,6 +51,7 @@ const initialState: ReviewsState = {
     message: null
 }
 
+const serverUrl = "https://nestova-krcv.onrender.com"
 // Get the saved login token
 const getAuthHeaders = () => {
     const token = localStorage.getItem('token')
@@ -74,7 +75,7 @@ export const fetchReviews = createAsyncThunk<
     async (hotelId, { rejectWithValue }) => {
         try {
             const response = await axios.get<ReviewsResponse>(
-                `http://localhost:5000/api/reviews/hotel/${hotelId}`
+                `${serverUrl}/reviews/hotel/${hotelId}`
             )
 
             return response.data
@@ -102,7 +103,7 @@ export const createReview = createAsyncThunk<
             const headers = getAuthHeaders()
 
             const response = await axios.post<{ review: Review }>(
-                'http://localhost:5000/api/reviews',
+                `${serverUrl}/reviews`,
                 reviewData,
                 { headers }
             )
@@ -137,7 +138,7 @@ export const updateReview = createAsyncThunk<
             const headers = getAuthHeaders()
 
             const response = await axios.put<{ review: Review }>(
-                `http://localhost:5000/api/reviews/${id}`,
+                `${serverUrl}/reviews/${id}`,
                 reviewData,
                 { headers }
             )
@@ -172,7 +173,7 @@ export const deleteReview = createAsyncThunk<
             const headers = getAuthHeaders()
 
             await axios.delete(
-                `http://localhost:5000/api/reviews/${reviewId}`,
+                `${serverUrl}/reviews/${reviewId}`,
                 { headers }
             )
 
@@ -198,6 +199,11 @@ const reviewsSlice = createSlice({
     name: 'reviews',
     initialState,
     reducers: {
+        getReviews: (state, action: PayloadAction<ReviewsResponse>) => {
+            state.reviews = action.payload.reviews
+            state.totalReviews = action.payload.total_reviews
+            state.averageRating = action.payload.average_rating
+        },
         clearReviewMessage: (state) => {
             state.message = null
             state.error = null
@@ -209,20 +215,20 @@ const reviewsSlice = createSlice({
     extraReducers: (builder) => {
         builder
             // Fetch reviews
-            .addCase(fetchReviews.pending, (state) => {
-                state.isLoading = true
-                state.error = null
-            })
-            .addCase(fetchReviews.fulfilled, (state, action) => {
-                state.isLoading = false
-                state.reviews = action.payload.reviews
-                state.totalReviews = action.payload.total_reviews
-                state.averageRating = action.payload.average_rating
-            })
-            .addCase(fetchReviews.rejected, (state, action) => {
-                state.isLoading = false
-                state.error = action.payload ?? 'Failed to load reviews.'
-            })
+            // .addCase(fetchReviews.pending, (state) => {
+            //     state.isLoading = true
+            //     state.error = null
+            // })
+            // .addCase(fetchReviews.fulfilled, (state, action) => {
+            //     state.isLoading = false
+            //     state.reviews = action.payload.reviews
+            //     state.totalReviews = action.payload.total_reviews
+            //     state.averageRating = action.payload.average_rating
+            // })
+            // .addCase(fetchReviews.rejected, (state, action) => {
+            //     state.isLoading = false
+            //     state.error = action.payload ?? 'Failed to load reviews.'
+            // })
 
             // Create review
             .addCase(createReview.pending, (state) => {
@@ -287,6 +293,6 @@ const reviewsSlice = createSlice({
     }
 })
 
-export const { clearReviewMessage, setReviews } = reviewsSlice.actions
+export const { getReviews, clearReviewMessage, setReviews } = reviewsSlice.actions
 
 export default reviewsSlice.reducer
