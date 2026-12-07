@@ -1,8 +1,8 @@
+
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import axios from 'axios'
 
-// Review returned by the backend
 export interface Review {
     id: number
     user_id: number
@@ -52,7 +52,7 @@ const initialState: ReviewsState = {
 }
 
 const serverUrl = "https://nestova-krcv.onrender.com"
-// Get the saved login token
+
 const getAuthHeaders = () => {
     const token = localStorage.getItem('token')
 
@@ -65,7 +65,7 @@ const getAuthHeaders = () => {
     }
 }
 
-// 1. Fetch reviews for a hotel (public endpoint)
+// Fetch reviews for a hotel
 export const fetchReviews = createAsyncThunk<
     ReviewsResponse,
     number,
@@ -75,7 +75,7 @@ export const fetchReviews = createAsyncThunk<
     async (hotelId, { rejectWithValue }) => {
         try {
             const response = await axios.get<ReviewsResponse>(
-                `${serverUrl}/reviews/hotel/${hotelId}`
+                `${serverUrl}/api/reviews/hotel/${hotelId}`
             )
 
             return response.data
@@ -91,7 +91,7 @@ export const fetchReviews = createAsyncThunk<
     }
 )
 
-// 2. Create a review (requires authentication)
+// Create a review
 export const createReview = createAsyncThunk<
     Review,
     CreateReviewInput,
@@ -103,7 +103,7 @@ export const createReview = createAsyncThunk<
             const headers = getAuthHeaders()
 
             const response = await axios.post<{ review: Review }>(
-                `${serverUrl}/reviews`,
+                `${serverUrl}/api/reviews`,
                 reviewData,
                 { headers }
             )
@@ -112,8 +112,7 @@ export const createReview = createAsyncThunk<
         } catch (error: unknown) {
             if (axios.isAxiosError(error)) {
                 return rejectWithValue(
-                    error.response?.data?.message ??
-                    'Failed to submit review.'
+                    error.response?.data?.message ?? 'Failed to submit review.'
                 )
             }
 
@@ -126,7 +125,7 @@ export const createReview = createAsyncThunk<
     }
 )
 
-// 3. Update your review (requires authentication)
+// Update a review
 export const updateReview = createAsyncThunk<
     Review,
     UpdateReviewInput,
@@ -138,7 +137,7 @@ export const updateReview = createAsyncThunk<
             const headers = getAuthHeaders()
 
             const response = await axios.put<{ review: Review }>(
-                `${serverUrl}/reviews/${id}`,
+                `${serverUrl}/api/reviews/${id}`,
                 reviewData,
                 { headers }
             )
@@ -147,8 +146,7 @@ export const updateReview = createAsyncThunk<
         } catch (error: unknown) {
             if (axios.isAxiosError(error)) {
                 return rejectWithValue(
-                    error.response?.data?.message ??
-                    'Failed to update review.'
+                    error.response?.data?.message ?? 'Failed to update review.'
                 )
             }
 
@@ -161,7 +159,7 @@ export const updateReview = createAsyncThunk<
     }
 )
 
-// 4. Delete your review (requires authentication)
+// Delete a review
 export const deleteReview = createAsyncThunk<
     number,
     number,
@@ -173,7 +171,7 @@ export const deleteReview = createAsyncThunk<
             const headers = getAuthHeaders()
 
             await axios.delete(
-                `${serverUrl}/reviews/${reviewId}`,
+                `${serverUrl}/api/reviews/${reviewId}`,
                 { headers }
             )
 
@@ -181,8 +179,7 @@ export const deleteReview = createAsyncThunk<
         } catch (error: unknown) {
             if (axios.isAxiosError(error)) {
                 return rejectWithValue(
-                    error.response?.data?.message ??
-                    'Failed to delete review.'
+                    error.response?.data?.message ?? 'Failed to delete review.'
                 )
             }
 
@@ -210,25 +207,26 @@ const reviewsSlice = createSlice({
         },
         setReviews: (state, action: PayloadAction<Review[]>) => {
             state.reviews = action.payload
+            state.totalReviews = action.payload.length
         }
     },
     extraReducers: (builder) => {
         builder
             // Fetch reviews
-            // .addCase(fetchReviews.pending, (state) => {
-            //     state.isLoading = true
-            //     state.error = null
-            // })
-            // .addCase(fetchReviews.fulfilled, (state, action) => {
-            //     state.isLoading = false
-            //     state.reviews = action.payload.reviews
-            //     state.totalReviews = action.payload.total_reviews
-            //     state.averageRating = action.payload.average_rating
-            // })
-            // .addCase(fetchReviews.rejected, (state, action) => {
-            //     state.isLoading = false
-            //     state.error = action.payload ?? 'Failed to load reviews.'
-            // })
+            .addCase(fetchReviews.pending, (state) => {
+                state.isLoading = true
+                state.error = null
+            })
+            .addCase(fetchReviews.fulfilled, (state, action) => {
+                state.isLoading = false
+                state.reviews = action.payload.reviews
+                state.totalReviews = action.payload.total_reviews
+                state.averageRating = action.payload.average_rating
+            })
+            .addCase(fetchReviews.rejected, (state, action) => {
+                state.isLoading = false
+                state.error = action.payload ?? 'Failed to load reviews.'
+            })
 
             // Create review
             .addCase(createReview.pending, (state) => {
@@ -293,6 +291,10 @@ const reviewsSlice = createSlice({
     }
 })
 
-export const { getReviews, clearReviewMessage, setReviews } = reviewsSlice.actions
+export const {
+    getReviews,
+    clearReviewMessage,
+    setReviews
+} = reviewsSlice.actions
 
 export default reviewsSlice.reducer

@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import type { AppDispatch, RootState } from '../../store'
@@ -39,6 +40,7 @@ const ReviewList: React.FC<ReviewListProps> = ({ hotelId }) => {
                 <span className={styles.averageRating}>
                     ⭐ {averageRating.toFixed(1)} / 5
                 </span>
+
                 <span className={styles.totalReviews}>
                     {totalReviews} {totalReviews === 1 ? 'review' : 'reviews'}
                 </span>
@@ -51,13 +53,19 @@ const ReviewList: React.FC<ReviewListProps> = ({ hotelId }) => {
             ) : (
                 <div className={styles.reviewList}>
                     {reviews.map((review) => (
-                        <article className={styles.reviewCard} key={review.id}>
+                        <article
+                            className={styles.reviewCard}
+                            key={review.id}
+                        >
                             <div className={styles.reviewHeader}>
                                 <h3>
                                     {review.reviewer_name ?? 'Guest'}
                                 </h3>
+
                                 <span className={styles.reviewDate}>
-                                    {new Date(review.created_at).toLocaleDateString()}
+                                    {new Date(
+                                        review.created_at
+                                    ).toLocaleDateString()}
                                 </span>
                             </div>
 
@@ -68,15 +76,9 @@ const ReviewList: React.FC<ReviewListProps> = ({ hotelId }) => {
                                 </span>
                             </p>
 
-                            {review.comment ? (
-                                <p className={styles.comment}>
-                                    {review.comment}
-                                </p>
-                            ) : (
-                                <p className={styles.comment}>
-                                    No written comment provided.
-                                </p>
-                            )}
+                            <p className={styles.comment}>
+                                {review.comment || 'No written comment provided.'}
+                            </p>
                         </article>
                     ))}
                 </div>
