@@ -73,6 +73,7 @@ export const Landing = () => {
     }
 
     const addToFavourites = async (hotelId: number) => {
+        console.log('FAVOURITE BUTTON CLICKED:', hotelId)
         const token = localStorage.getItem('token')
 
         if (!token) {
