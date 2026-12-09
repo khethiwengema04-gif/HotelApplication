@@ -3,7 +3,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
     width: 100%;
-    padding: 20px;
+    padding: 8px 20px 20px;
     box-sizing: border-box;
 }
 
@@ -16,6 +16,6 @@
 @media (max-width: 600px) {
     .hotel-container {
         grid-template-columns: 1fr;
-        padding: 12px;
+        padding: 8px 12px 12px;
     }
 }
