@@ -10,15 +10,37 @@
     width: 100%;
     background-color: #1d0547;
     color: white;
-    padding: 0 40px;
+    padding: 0 20px;
     box-sizing: border-box;
     z-index: 100;
-
 }
 
 .nav h1 {
     color: white;
     font-size: 24px;
+}
+
+.navActions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logoutBtn {
+    padding: 9px 18px;
+    border: 1px solid white;
+    border-radius: 5px;
+    background-color: white;
+    color: #1d0547;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logoutBtn:hover {
+    background-color: #e8e1f2;
+    border-color: #e8e1f2;
 }
 
 .profileImg {
@@ -32,5 +54,23 @@
 
 .profileImg:hover {
     transform: scale(1.05);
+}
 
+@media (max-width: 600px) {
+    .nav {
+        padding: 0 12px;
+    }
+
+    .nav h1 {
+        font-size: 20px;
+    }
+
+    .navActions {
+        gap: 10px;
+    }
+
+    .logoutBtn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
 }
