@@ -1,3 +1,4 @@
+
 import { Route, Routes } from 'react-router-dom'
 import Home from './components/pages/home/home'
 import Register from './components/pages/register/register'
@@ -14,8 +15,7 @@ import PaymentCallback from './components/pages/paymentCallback/PaymentCallback'
 import Profile from './components/pages/profile/profile'
 import AdminProfile from './components/pages/adminProfile/adminProfile'
 import Favourites from './components/pages/favourites/favourites'
-import Notifications from "./components/pages/notifications/notifications";
-
+import Notifications from './components/pages/notifications/notifications'
 
 function App() {
   return (
@@ -24,17 +24,19 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
       <Route path="/home" element={<Home />} />
+
       <Route path="/admin" element={<Admin />} />
       <Route path="/admin/hotels" element={<AdminHotels />} />
       <Route path="/admin/rooms" element={<AdminRooms />} />
-      <Route path="/hotels/:id" element={<HotelDetails />} />
-      <Route path="/hotels/:id" element={<HotelDetails />} />
-      <Route path="/my-bookings" element={<MyBookings />} />
-      <Route path="/hotels/:id/book/:roomId" element={<Booking />} />
       <Route path="/admin/reservations" element={<AdminReservations />} />
+      <Route path="/admin/profile" element={<AdminProfile />} />
+
+      <Route path="/hotels/:id" element={<HotelDetails />} />
+      <Route path="/hotels/:id/book/:roomId" element={<Booking />} />
+
+      <Route path="/my-bookings" element={<MyBookings />} />
       <Route path="/payment/callback" element={<PaymentCallback />} />
       <Route path="/profile" element={<Profile />} />
-      <Route path="/admin/profile" element={<AdminProfile />} />
       <Route path="/favourites" element={<Favourites />} />
       <Route path="/notifications" element={<Notifications />} />
     </Routes>
