@@ -1,6 +1,7 @@
+
 import { useEffect, useState } from 'react';
 import styles from './profile.module.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 interface User {
     id: number;
@@ -11,6 +12,7 @@ interface User {
 
 const Profile = () => {
     const [user, setUser] = useState<User | null>(null);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const savedUser = localStorage.getItem('user');
@@ -28,6 +30,13 @@ const Profile = () => {
         return (
             <div className={styles.page}>
                 <div className={styles.profileCard}>
+                    <button
+                        className={styles.backButton}
+                        onClick={() => navigate('/')}
+                    >
+                        ← Back to Home
+                    </button>
+
                     <div className={styles.header}>
                         <h1>My Profile</h1>
                         <p>Please log in to view your profile.</p>
@@ -40,6 +49,14 @@ const Profile = () => {
     return (
         <div className={styles.page}>
             <div className={styles.profileCard}>
+
+                <button
+                    className={styles.backButton}
+                    onClick={() => navigate('/')}
+                >
+                    ← Back to Home
+                </button>
+
                 <div className={styles.header}>
                     <div className={styles.avatar}>
                         {user.name?.charAt(0).toUpperCase() || '?'}
@@ -68,24 +85,24 @@ const Profile = () => {
                     </div>
                 </div>
 
-
                 <div className={styles.bookingsLink}>
                     <Link to="/my-bookings">
                         My Bookings
                     </Link>
                 </div>
 
-
                 <div className={styles.bookingsLink}>
                     <Link to="/favourites">
                         My Favourites ♡
                     </Link>
                 </div>
+
                 <div className={styles.bookingsLink}>
                     <Link to="/notifications">
                         Notifications
                     </Link>
                 </div>
+
             </div>
         </div>
     );
