@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
 import styles from './adminReservation.module.css'
@@ -99,7 +100,8 @@ const adminReservations = () => {
         const prompts: Partial<Record<BookingStatus, string>> = {
             Confirmed: 'Confirm this reservation?',
             Rejected: 'Reject this reservation?',
-            Cancelled: 'Cancel this reservation?'
+            Cancelled: 'Cancel this reservation?',
+            Completed: 'Mark this reservation as completed? The guest will then be able to leave a review.'
         }
 
         if (prompts[status] && !window.confirm(prompts[status])) {
@@ -335,6 +337,7 @@ const adminReservations = () => {
                                                         >
                                                             Confirm
                                                         </button>
+
                                                         <button
                                                             className={styles.rejectButton}
                                                             disabled={updatingId === booking.id}
@@ -346,13 +349,23 @@ const adminReservations = () => {
                                                 )}
 
                                                 {booking.status === 'Confirmed' && (
-                                                    <button
-                                                        className={styles.rejectButton}
-                                                        disabled={updatingId === booking.id}
-                                                        onClick={() => void updateStatus(booking, 'Cancelled')}
-                                                    >
-                                                        Cancel
-                                                    </button>
+                                                    <>
+                                                        <button
+                                                            className={styles.confirmButton}
+                                                            disabled={updatingId === booking.id}
+                                                            onClick={() => void updateStatus(booking, 'Completed')}
+                                                        >
+                                                            Mark Completed
+                                                        </button>
+
+                                                        <button
+                                                            className={styles.rejectButton}
+                                                            disabled={updatingId === booking.id}
+                                                            onClick={() => void updateStatus(booking, 'Cancelled')}
+                                                        >
+                                                            Cancel
+                                                        </button>
+                                                    </>
                                                 )}
 
                                                 {updatingId === booking.id && (
